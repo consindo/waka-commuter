@@ -216,7 +216,7 @@
       new Set(currentSegment.split('|').map((i) => i.split('-')[5]))
     )}
     <nav class="auckland-controls">
-      <div class="auckland-full-width">
+      <div class="auckland-full-width auckland-year">
         {#each ['2023', '2018'] as year (year)}
           <label
             ><input
@@ -550,6 +550,10 @@
       .auckland-full-width {
         grid-column: 1;
       }
+    }
+
+    .auckland-year {
+      font-size: 18px;
     }
 
     p {

@@ -55,6 +55,12 @@
       This uses the full 2018 & 2023 MATSim travel model. Trips back home are
       filtered out by default.
     </p>
+    <p class="tip">
+      <strong>Tip:</strong> Hold down
+      <strong
+        >{#if navigator.platform === 'MacIntel'}⌘ Cmd{:else}Ctrl{/if}</strong
+      > to select multiple areas.
+    </p>
   {:else}
     <Banner dataSource="2023 & 2018 Census" />
     <Regions
@@ -78,5 +84,8 @@
   p {
     padding: 0 var(--sidebar-padding);
     line-height: 1.35;
+  }
+  .tip {
+    color: var(--surface-text-subtle);
   }
 </style>
