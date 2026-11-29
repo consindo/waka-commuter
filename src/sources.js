@@ -311,7 +311,7 @@ const sources = {
           ? '/shapes/akl-ta-2026-optimized.json'
           : '/shapes/akl-sa2-2026-optimized.json',
     initialPosition: [174.77, -36.85, 8],
-    isModeGraphsEnabled: false,
+    isModeGraphsEnabled: true,
     mapAreaLabelsToggleValue: false,
     canMultiSelect: true,
     isMapAreaLabelsEnabled: 'name',

@@ -154,6 +154,20 @@ export const transformModeData = (dataSources, sourceKeys, category) => {
   return [combinedSource, combinedBaseline]
 }
 
+export const transformAucklandModeData = (dataSources, direction) => {
+  const modes = dataSources.reduce(
+    (acc, cur) => {
+      const mode = cur.segment.split('-')[4]
+      acc[mode] = acc[mode] || 0
+      acc[mode] += cur[direction].Total || 0
+      acc.Total += cur[direction].Total || 0
+      return acc
+    },
+    { Total: 0 }
+  )
+  return [{ Total: modes }, { Total: modes }]
+}
+
 export const formatPercentage = (number, isDelta = true) =>
   isNaN(number) || number === 0
     ? ''
