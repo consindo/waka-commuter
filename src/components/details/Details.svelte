@@ -556,6 +556,9 @@
     {populationLabel}
     {populationLink}
     {populationCount}
+    {mapData}
+    {arrivals}
+    {departures}
   />
   <div class="arrive-from warning" class:hidden={!invalidArrival}>
     <p>

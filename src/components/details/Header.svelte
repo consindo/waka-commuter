@@ -6,7 +6,7 @@
   import ModeToggle from './ModeToggle.svelte'
   import MultiRangeSlider from './MultiRangeSlider.svelte'
 
-  let { title, populationLabel, populationLink, populationCount } = $props()
+  let { title, populationLabel, populationLink, populationCount, mapData, arrivals, departures } = $props()
 
   const source = getSource()
 
@@ -102,6 +102,40 @@
     }
   }
 
+  const triggerExport = async () => {
+    const featureCollection = await mapData
+    const mapper = (acc, cur) => {
+      const key = cur.key.replace(/^Zone /, '')
+      acc[key] = cur.value
+      return acc
+    }
+    const arrivalsMap = arrivals.reduce(mapper, {})
+    const departuresMap = departures.reduce(mapper, {})
+    const featureExport = featureCollection.features.flatMap(i => {
+      const newProps = {
+        name: i.properties.name,
+        arrivals: arrivalsMap[i.properties.name] || 0,
+        departures: departuresMap[i.properties.name] || 0,
+      }
+      if (newProps.arrivals + newProps.departures === 0) {
+        return []
+      }
+      return {...i, properties: newProps }
+    })
+
+    const blob = new Blob([JSON.stringify({type: 'FeatureCollection', features: featureExport})], { type: "application/geo+json;charset=utf-8" })
+    const url  = URL.createObjectURL(blob)
+
+    const a = document.createElement("a");
+    a.href = url
+    a.download = `${title}.geojson`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+
+    setTimeout(() => URL.revokeObjectURL(url), 30_000)
+  }
+
   // build a set of what the current segments are
   let segmentSet = [
     new Set(), // year
@@ -172,6 +206,9 @@
       <h2>{(title || '').trim()}</h2>
     </div>
     <nav class="controls">
+      {#if source.brandingClass === 'aucklandcouncil'}
+        <button class="export" onclick={triggerExport}>Export Data</button>
+      {/if}
       <button
         title="Learn More"
         class="btn-expand"
@@ -419,6 +456,12 @@
     margin: 0;
   }
 
+  .nav-header .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
   .nav-header .controls,
   .mode-wrapper {
     text-align: right;
@@ -451,6 +494,12 @@
 
   .nav-header button:active {
     background: #333;
+  }
+
+  button.export {
+    border-radius: 4px;
+    padding: 5px 10px;
+    margin-right: 0.25rem;
   }
 
   .nav-header button svg,
