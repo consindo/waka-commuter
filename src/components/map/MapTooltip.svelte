@@ -69,7 +69,7 @@
 
   const totalTrips = $derived(
     parsedData.currentRegions
-      .map((i) => parsedData.departData[i][0])
+      .map((i) => parsedData.departData[i]?.[0] || 0)
       .reduce((acc, cur) => acc + cur, 0)
   )
   const internalTrips = $derived(
