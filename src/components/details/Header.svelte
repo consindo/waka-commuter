@@ -282,13 +282,13 @@
       </div>
       <div>
         <p><strong>Modes</strong></p>
-        {#each ['car', 'ride', 'walk', 'pt', 'bike'] as mode (mode)}
+        {#each ['car', 'ride', 'walk', 'bus', 'ferry', 'train', 'bike'] as mode (mode)}
           <label
             ><input
               onclick={triggerAucklandSegment(4, mode)}
               type="checkbox"
               checked={modes.includes(mode)}
-            />{mode === 'pt' ? 'PT' : mode[0].toUpperCase() + mode.slice(1)}</label
+            />{mode[0].toUpperCase() + mode.slice(1)}</label
           >
         {/each}
       </div>

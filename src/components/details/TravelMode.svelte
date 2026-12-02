@@ -33,6 +33,7 @@
       'Taxi/ride-share service': '#8E44AD',
       'Public bus': '#FFC107',
       Bus: '#FFC107',
+      'bus': '#FFC107',
       'School bus': '#FFEB3B',
       'Walk or jog': '#4CAF50',
       'Walked only': '#4CAF50',
@@ -40,8 +41,10 @@
       Bicycle: '#CDDC39',
       bike: '#CDDC39',
       Train: '#3F51B5',
+      'train': '#3F51B5',
       'Tram/light rail': '#2980b9',
       Ferry: '#2196F3',
+      'ferry': '#2196F3',
       'Work at home': '#607D8B',
       'Worked at home': '#607D8B',
       'Not applicable': '#BDC3C7',
@@ -53,6 +56,7 @@
   }
 
   const categorizeData = (data, level) => {
+    const source = getSource()
     // our super high level categories
     let categories = {
       Drive: ['car', 'truck', 'taxi'],
@@ -74,7 +78,6 @@
         Other: [],
       }
 
-      const source = getSource()
       if (source.brandingClass === 'statsnz') {
         delete categories['Didn’t work']
       } else if (source.brandingClass === 'aucklandcouncil') {
