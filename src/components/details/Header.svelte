@@ -549,6 +549,9 @@
   nav li {
     display: inline-block;
   }
+  .primary-controls {
+    justify-content: end;
+  }
   .primary-controls li:not(:last-child)::after,
   .secondary-controls li:not(:last-child)::after {
     content: '·';

@@ -433,7 +433,6 @@ const bindDispatcherEvents = (map, tooltipCallback) => {
 
   Dispatcher.bind('clear-blocks', () => {
     document.querySelector('.map-legend').classList.add('hidden')
-    document.querySelector('.selected-area').classList.add('hidden')
 
     setMap([], [], [])
     tooltipCallback({
@@ -461,7 +460,6 @@ const bindDispatcherEvents = (map, tooltipCallback) => {
       internalTrips,
     }) => {
       document.querySelector('.map-legend').classList.remove('hidden')
-      document.querySelector('.selected-area').classList.remove('hidden')
 
       const tooltipData = {
         currentRegions: regionName,
