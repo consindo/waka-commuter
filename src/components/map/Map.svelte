@@ -101,7 +101,9 @@
       zoom: isMobile ? zoom - 1.5 : zoom,
       logoPosition: 'bottom-right',
       attributionControl: !isMobile,
+      pitchRotateKey: 'Shift',
     })
+    map.boxZoom.disable()
     map.getCanvas().style.cursor = 'default'
 
     // TODO:

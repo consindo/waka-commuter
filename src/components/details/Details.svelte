@@ -8,6 +8,7 @@
     getLocation,
     transformData,
     transformModeData,
+    transformAucklandModeData,
     chooseBestName,
     humanRegionName,
   } from '../../data.js'
@@ -253,9 +254,8 @@
               } else if (segment.includes('|')) {
                 const result = segment
                   .split('|')
-                  .map((i) => dataSource[i])
-                  .filter((i) => i != null)
-                return result
+                  .flatMap((i) => ( dataSource[i] ? {...dataSource[i], segment: i} : []))
+                  return result
               } else if (dataSource[segment] != null) {
                 return [dataSource[segment]]
               } else {
@@ -302,6 +302,8 @@
                 direction === 'departures'
               ) {
                 arriveModeData = null
+              } else if (source.brandingClass === 'aucklandcouncil') {
+                ;[arriveModeData, arriveModeBaseline] = transformAucklandModeData(dataSources, 'arriveFrom')
               } else {
                 ;[arriveModeData, arriveModeBaseline] = transformModeData(
                   dataSources,
@@ -315,6 +317,8 @@
                 direction === 'arrivals'
               ) {
                 departureModeData = null
+              } else if (source.brandingClass === 'aucklandcouncil') {
+                ;[departureModeData, departureModeBaseline] = transformAucklandModeData(dataSources, 'departTo')
               } else {
                 ;[departureModeData, departureModeBaseline] = transformModeData(
                   dataSources,
@@ -552,6 +556,9 @@
     {populationLabel}
     {populationLink}
     {populationCount}
+    {mapData}
+    {arrivals}
+    {departures}
   />
   <div class="arrive-from warning" class:hidden={!invalidArrival}>
     <p>

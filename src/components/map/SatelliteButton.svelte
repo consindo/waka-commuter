@@ -1,14 +1,25 @@
 <script>
   import { getSource } from '../../sources.js'
+  import Dispatcher from '../../dispatcher.js'
 
   const source = getSource()
   let { style, styleChange, mapLabels, setMapLabels, map } = $props()
 
   let visible = $state(false)
   let geometryvisible = $state(false)
+  let heatmapvisible = $state(false)
   let labelsChecked = $state(mapLabels)
   $effect(() => {
     setMapLabels(labelsChecked)
+  })
+
+  let heatmapYear = $state('2023')
+  Dispatcher.bind('load-blocks', (_regionName, _direction, segment) => {
+    if (segment.startsWith('2018-')) {
+      heatmapYear = '2018'
+    } else {
+      heatmapYear = '2023'
+    }
   })
 
   const searchParams = new URLSearchParams(window.location.search)
@@ -30,10 +41,36 @@
 
   function toggleVisible() {
     visible = !visible
+    if (visible) {
+      geometryvisible = false
+      heatmapvisible = false
+    }
   }
 
   function toggleGeometryVisible() {
     geometryvisible = !geometryvisible
+    if (geometryvisible) {
+      visible = false
+      heatmapvisible = false
+    }
+  }
+
+  function toggleHeatmapVisible() {
+    heatmapvisible = !heatmapvisible
+    if (heatmapvisible) {
+      visible = false
+      geometryvisible = false
+    }
+  }
+
+  function setYear(e) {
+    const newSegment = e.currentTarget.value
+    let oldSegment = '2018'
+    if (newSegment === '2018') {
+      oldSegment = '2023'
+    }
+
+    Dispatcher.setSegment(Dispatcher.dataSegment.split(oldSegment + '-').join(newSegment + '-'))
   }
 
   const handleClick = (newStyle) => () => {
@@ -95,6 +132,16 @@
     <button onclick={() => changeView('')}>SA2</button>
     <button onclick={() => changeView('sa3')}>SA3</button>
     <button onclick={() => changeView('ta')}>Local Board</button>
+  </div>
+  <button
+    class="heatmap"
+    onclick={toggleHeatmapVisible}
+    title="Switch Geometry"
+    aria-label="Switch Geometry"
+  >
+    NET
+  </button>
+  <div class="options heatmap" class:visible={heatmapvisible}>
     <h4>Network</h4>
     <label>
       <input
@@ -131,6 +178,26 @@
           Drive
         </label>
       </div>
+      <h5>Year</h5>
+      <label>
+        <input
+          bind:group={heatmapYear}
+          type="radio"
+          value="2023"
+          onchange={setYear}
+        />
+        2023
+      </label>
+      <label>
+        <input
+          bind:group={heatmapYear}
+          type="radio"
+          value="2018"
+          onchange={setYear}
+        />
+        2018
+      </label>
+      <h5>Areas</h5>
       <label>
         <input
           type="checkbox"
@@ -163,7 +230,8 @@
 
 <style>
   button.style,
-  button.mode {
+  button.mode,
+  button.heatmap {
     margin: 0;
     background-color: #fff;
     background-repeat: no-repeat;
@@ -195,6 +263,16 @@
     width: 29px;
     height: 29px;
   }
+  button.heatmap {
+    padding: 0;
+    bottom: 180px;
+    background-image: none;
+    color: #333;
+    font-size: 13px;
+    padding: 0;
+    width: 29px;
+    height: 29px;
+  }
   button:hover {
     background-color: #ddd;
   }
@@ -205,6 +283,10 @@
     margin: 0.75rem 0.75rem 0.25rem;
     font-size: 0.9rem;
   }
+  h5 {
+    margin: 0.325rem 0.75rem 0.25rem;
+    font-size: 0.8rem;
+  }
   .options {
     position: absolute;
     bottom: 142px;
@@ -214,9 +296,13 @@
     border-radius: 5px;
     box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
     display: none;
+    z-index: 5;
   }
   .options.geometry {
-    bottom: 182px;
+    bottom: 180px;
+  }
+  .options.heatmap {
+    bottom: 218px;
   }
   .options.visible {
     display: flex;

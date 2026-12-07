@@ -6,7 +6,7 @@
   import ModeToggle from './ModeToggle.svelte'
   import MultiRangeSlider from './MultiRangeSlider.svelte'
 
-  let { title, populationLabel, populationLink, populationCount } = $props()
+  let { title, populationLabel, populationLink, populationCount, mapData, arrivals, departures } = $props()
 
   const source = getSource()
 
@@ -102,6 +102,41 @@
     }
   }
 
+  const triggerExport = async () => {
+    const featureCollection = await mapData
+    const mapper = (acc, cur) => {
+      const key = cur.key.replace(/^Zone /, '')
+      acc[key] = cur.value
+      return acc
+    }
+    const arrivalsMap = arrivals.reduce(mapper, {})
+    const departuresMap = departures.reduce(mapper, {})
+    const featureExport = featureCollection.features.flatMap(i => {
+      const newProps = {
+        name: i.properties.name,
+        selected: Dispatcher.currentRegion.includes(i.properties.name),
+        arrivals: arrivalsMap[i.properties.name] || 0,
+        departures: departuresMap[i.properties.name] || 0,
+      }
+      if (newProps.arrivals + newProps.departures === 0) {
+        return []
+      }
+      return {...i, properties: newProps }
+    })
+
+    const blob = new Blob([JSON.stringify({type: 'FeatureCollection', features: featureExport})], { type: "application/geo+json;charset=utf-8" })
+    const url  = URL.createObjectURL(blob)
+
+    const a = document.createElement("a");
+    a.href = url
+    a.download = `${title}.geojson`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+
+    setTimeout(() => URL.revokeObjectURL(url), 30_000)
+  }
+
   // build a set of what the current segments are
   let segmentSet = [
     new Set(), // year
@@ -172,6 +207,9 @@
       <h2>{(title || '').trim()}</h2>
     </div>
     <nav class="controls">
+      {#if source.brandingClass === 'aucklandcouncil'}
+        <button class="export" onclick={triggerExport}>Export Data</button>
+      {/if}
       <button
         title="Learn More"
         class="btn-expand"
@@ -216,7 +254,7 @@
       new Set(currentSegment.split('|').map((i) => i.split('-')[5]))
     )}
     <nav class="auckland-controls">
-      <div class="auckland-full-width">
+      <div class="auckland-full-width auckland-year">
         {#each ['2023', '2018'] as year (year)}
           <label
             ><input
@@ -245,13 +283,13 @@
       </div>
       <div>
         <p><strong>Modes</strong></p>
-        {#each ['car', 'ride', 'walk', 'pt', 'bike'] as mode (mode)}
+        {#each ['car', 'ride', 'walk', 'bus', 'ferry', 'train', 'bike'] as mode (mode)}
           <label
             ><input
               onclick={triggerAucklandSegment(4, mode)}
               type="checkbox"
               checked={modes.includes(mode)}
-            />{mode === 'pt' ? 'PT' : mode[0].toUpperCase() + mode.slice(1)}</label
+            />{mode[0].toUpperCase() + mode.slice(1)}</label
           >
         {/each}
       </div>
@@ -419,6 +457,12 @@
     margin: 0;
   }
 
+  .nav-header .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
   .nav-header .controls,
   .mode-wrapper {
     text-align: right;
@@ -451,6 +495,12 @@
 
   .nav-header button:active {
     background: #333;
+  }
+
+  button.export {
+    border-radius: 4px;
+    padding: 5px 10px;
+    margin-right: 0.25rem;
   }
 
   .nav-header button svg,
@@ -498,6 +548,9 @@
   }
   nav li {
     display: inline-block;
+  }
+  .primary-controls {
+    justify-content: end;
   }
   .primary-controls li:not(:last-child)::after,
   .secondary-controls li:not(:last-child)::after {
@@ -550,6 +603,10 @@
       .auckland-full-width {
         grid-column: 1;
       }
+    }
+
+    .auckland-year {
+      font-size: 18px;
     }
 
     p {

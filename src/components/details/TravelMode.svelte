@@ -23,21 +23,28 @@
     const colorMap = {
       'Drive a private car, truck or van': '#EF6C00',
       'Car, as driver': '#EF6C00',
+      'car': '#EF6C00',
       'Drive a company car, truck or van': '#FF9800',
       Truck: '#FF9800',
       'Motorbike/scooter': '#D35400',
       'Passenger in a car, truck, van, or company bus': '#9C27B0',
+      'ride': '#9C27B0',
       'Car, as passenger': '#9C27B0',
       'Taxi/ride-share service': '#8E44AD',
       'Public bus': '#FFC107',
       Bus: '#FFC107',
+      'bus': '#FFC107',
       'School bus': '#FFEB3B',
       'Walk or jog': '#4CAF50',
       'Walked only': '#4CAF50',
+      'walk': '#4CAF50',
       Bicycle: '#CDDC39',
+      bike: '#CDDC39',
       Train: '#3F51B5',
+      'train': '#3F51B5',
       'Tram/light rail': '#2980b9',
       Ferry: '#2196F3',
+      'ferry': '#2196F3',
       'Work at home': '#607D8B',
       'Worked at home': '#607D8B',
       'Not applicable': '#BDC3C7',
@@ -49,6 +56,7 @@
   }
 
   const categorizeData = (data, level) => {
+    const source = getSource()
     // our super high level categories
     let categories = {
       Drive: ['car', 'truck', 'taxi'],
@@ -58,20 +66,23 @@
     }
     if (level === 2) {
       categories = {
-        Drive: ['drive', 'truck', 'motorbike'],
+        Drive: ['drive', 'truck', 'motorbike', 'car'],
         Bus: ['bus', 'public bus', 'school bus'],
-        Passenger: ['passenger', 'taxi'],
+        Passenger: ['passenger', 'taxi', 'ride'],
         Train: ['train', 'tram'],
         Ferry: ['ferry'],
         Walk: ['walk'],
-        Cycle: ['bicycle'],
+        Cycle: ['bicycle', 'bike'],
         WFH: ['home'],
         'Didn’t work': ['not go to work'],
         Other: [],
       }
 
-      if (getSource().brandingClass === 'statsnz') {
+      if (source.brandingClass === 'statsnz') {
         delete categories['Didn’t work']
+      } else if (source.brandingClass === 'aucklandcouncil') {
+        delete categories['Didn’t work']
+        delete categories['WFH']
       }
     }
 
@@ -212,12 +223,13 @@
       transform="translate(0, {paddedHeight})"
       class="axis"
     />
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
     <g
       onpointerenter={() => (tooltipOpacity = 1)}
       onpointerleave={() => (tooltipOpacity = 0)}
       onpointermove={(e) => {
         tooltipPosition = [e.clientX, e.clientY]
-        const keyName = e.target.dataset.name
+        const keyName = e.target.dataset.name[0].toUpperCase() + e.target.dataset.name.slice(1)
         const keyValue = parseInt(e.target.dataset.value)
         let percentage = keyValue / total
         if (baseline[keyName]) {

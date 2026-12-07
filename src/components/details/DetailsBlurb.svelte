@@ -74,7 +74,7 @@
     {#if mode === 'arrivals'}
       The most common way to arrive is
     {:else if mode === 'departures'}
-      The most common way to depart in {vars.placeReduced} is
+      The most common way to depart {vars.placeReduced} is
     {/if}
     <strong>{humanMode(vars.popularMode)} ({vars.popularPercentage}%)</strong>.
   {/if}

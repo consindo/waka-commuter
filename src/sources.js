@@ -9,7 +9,7 @@ const useTa = window.location.search.includes('mode=ta')
 
 const origins = ['home', 'work', 'education', 'leisure', 'shop', 'other']
 const destinations = origins.filter((i) => i !== 'home')
-const modes = ['walk', 'ride', 'car', 'pt', 'bike']
+const modes = ['walk', 'ride', 'car', 'bus', 'ferry', 'train', 'bike']
 let times = []
 for (let i = 5; i < 24; i++) {
   times.push(`${i.toString().padStart(2, '0')}:00`)
@@ -311,7 +311,7 @@ const sources = {
           ? '/shapes/akl-ta-2026-optimized.json'
           : '/shapes/akl-sa2-2026-optimized.json',
     initialPosition: [174.77, -36.85, 8],
-    isModeGraphsEnabled: false,
+    isModeGraphsEnabled: true,
     mapAreaLabelsToggleValue: false,
     canMultiSelect: true,
     isMapAreaLabelsEnabled: 'name',
