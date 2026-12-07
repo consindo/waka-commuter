@@ -114,6 +114,7 @@
     const featureExport = featureCollection.features.flatMap(i => {
       const newProps = {
         name: i.properties.name,
+        selected: Dispatcher.currentRegion.includes(i.properties.name),
         arrivals: arrivalsMap[i.properties.name] || 0,
         departures: departuresMap[i.properties.name] || 0,
       }
