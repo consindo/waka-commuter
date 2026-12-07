@@ -121,5 +121,11 @@
       top: auto;
       bottom: 36px;
     }
+    .selected-area {
+      left: auto;
+      right: 8px;
+      top: auto;
+      bottom: 88px;
+    }
   }
 </style>
