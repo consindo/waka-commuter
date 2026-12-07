@@ -159,7 +159,7 @@
             defaultchecked={aklHeatmapVisible}
             onchange={toggleHeatmap('bike')}
           />
-          Cycling
+          Cycling<div class="color" style="background: #95C11F;"></div>
         </label>
         <label>
           <input
@@ -167,7 +167,7 @@
             defaultchecked={aklHeatmapVisible}
             onchange={toggleHeatmap('pt')}
           />
-          Public Transport
+          Public Transport<div class="color" style="background: #0073BD;"></div>
         </label>
         <label>
           <input
@@ -175,7 +175,7 @@
             defaultchecked={aklHeatmapVisible}
             onchange={toggleHeatmap('car')}
           />
-          Drive
+          Drive<div class="color" style="background: light-dark(#001930, #773581);"></div>
         </label>
       </div>
       <h5>Year</h5>
@@ -325,6 +325,13 @@
     display: flex;
     align-items: center;
     gap: 0.25rem;
+  }
+  .color {
+    width: 16px;
+    height: 16px;
+    background: #0f0;
+    margin-left: 3px;
+    border-radius: 3px;
   }
   .heatmap-options {
     margin-left: 0.5rem;
