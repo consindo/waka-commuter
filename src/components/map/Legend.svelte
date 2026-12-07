@@ -24,8 +24,10 @@
   </div>
 </div>
 
+<div class="selected-area hidden"><span>Selected Area</span></div>
+
 <style>
-  .map-legend {
+  .map-legend, .selected-area {
     width: 220px;
     background: rgba(255, 255, 255, 0.6);
     background: light-dark(rgba(255, 255, 255, 0.6), rgba(1, 1, 1, 0.6));
@@ -38,6 +40,30 @@
     color: var(--surface-text);
     user-select: none;
     overflow: hidden;
+  }
+  .selected-area {
+    width: auto;
+    bottom: 62px;
+    left: 49px;
+    padding: 4px 6px;
+    line-height: 16px;
+  }
+  .selected-area span {
+    display: flex;
+    font-family: 'Fira Sans Condensed';
+    font-size: 11px;
+    gap: 0.25rem;
+  }
+  .selected-area span::before {
+    width: 16px;
+    height: 16px;
+    background: #84cc16;
+    display: block;
+    content: "";
+    border-radius: 3px;
+  }
+  .selected-area span {
+    padding-bottom: 0;
   }
 
   /* Warning: map-styles.js is source of truth for this */
