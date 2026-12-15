@@ -206,14 +206,14 @@ export const getNetworkFill = (isDark, property) => {
     color0 = isDark ? '#001D2F' : '#BFDCEF'
     color1 = isDark ? '#00568E' : '#4096CE'
     color2 = '#0073BD'
-    step1 = 50
-    step2 = 750
+    step1 = 500
+    step2 = 50000
   } else if (property === 'volbike') {
     color0 = isDark ? '#253008' : '#E5F0C7'
     color1 = isDark ? '#709117' : '#B0D157'
     color2 = '#95C11F'
-    step1 = 150
-    step2 = 2000
+    step1 = 500
+    step2 = 50000
   }
   return {
     'line-color': [

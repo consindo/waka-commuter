@@ -55,11 +55,11 @@ export const drawMap = (
   if (aklHeatmapVisible) {
     map.addSource('network', {
       type: 'geojson',
-      data: '/shapes/2018-network.json',
+      data: '/shapes/2023-network.json',
     })
     map.addSource('network2', {
       type: 'geojson',
-      data: '/shapes/2023-network.json',
+      data: '/shapes/2018-network.json',
     })
   }
 
