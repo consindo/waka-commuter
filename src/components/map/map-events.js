@@ -431,8 +431,32 @@ const bindDispatcherEvents = (map, tooltipCallback) => {
     })
   }
 
+  const setHeatmap = () => {
+    const segment = Dispatcher.dataSegment
+    // AKL COUNCIL SPECIFIC CODE
+    if (aklHeatmapVisible) {
+      if (segment.startsWith('2023-')) {
+        map.setLayoutProperty('network2-car-lines', 'visibility', 'none')
+        map.setLayoutProperty('network2-pt-lines', 'visibility', 'none')
+        map.setLayoutProperty('network2-bike-lines', 'visibility', 'none')
+        map.setLayoutProperty('network-car-lines', 'visibility', 'visible')
+        map.setLayoutProperty('network-pt-lines', 'visibility', 'visible')
+        map.setLayoutProperty('network-bike-lines', 'visibility', 'visible')
+      } else if (segment.startsWith('2018-')) {
+        map.setLayoutProperty('network-car-lines', 'visibility', 'none')
+        map.setLayoutProperty('network-pt-lines', 'visibility', 'none')
+        map.setLayoutProperty('network-bike-lines', 'visibility', 'none')
+        map.setLayoutProperty('network2-car-lines', 'visibility', 'visible')
+        map.setLayoutProperty('network2-pt-lines', 'visibility', 'visible')
+        map.setLayoutProperty('network2-bike-lines', 'visibility', 'visible')
+      }
+    }
+  }
+
   Dispatcher.bind('clear-blocks', () => {
     document.querySelector('.map-legend').classList.add('hidden')
+
+    setHeatmap()
 
     setMap([], [], [])
     tooltipCallback({
@@ -497,24 +521,7 @@ const bindDispatcherEvents = (map, tooltipCallback) => {
         map.setLayoutProperty('dzn-fill', 'visibility', 'none')
       }
 
-      // AKL COUNCIL SPECIFIC CODE
-      if (aklHeatmapVisible) {
-        if (segment.startsWith('2018-')) {
-          map.setLayoutProperty('network2-car-lines', 'visibility', 'none')
-          map.setLayoutProperty('network2-pt-lines', 'visibility', 'none')
-          map.setLayoutProperty('network2-bike-lines', 'visibility', 'none')
-          map.setLayoutProperty('network-car-lines', 'visibility', 'visible')
-          map.setLayoutProperty('network-pt-lines', 'visibility', 'visible')
-          map.setLayoutProperty('network-bike-lines', 'visibility', 'visible')
-        } else if (segment.startsWith('2023-')) {
-          map.setLayoutProperty('network-car-lines', 'visibility', 'none')
-          map.setLayoutProperty('network-pt-lines', 'visibility', 'none')
-          map.setLayoutProperty('network-bike-lines', 'visibility', 'none')
-          map.setLayoutProperty('network2-car-lines', 'visibility', 'visible')
-          map.setLayoutProperty('network2-pt-lines', 'visibility', 'visible')
-          map.setLayoutProperty('network2-bike-lines', 'visibility', 'visible')
-        }
-      }
+      setHeatmap(segment)
 
       // todo: could probably optimize this a little by only calling it if there is a change
       if (segment.startsWith('2016-tz') || segment.startsWith('2021-tz')) {
