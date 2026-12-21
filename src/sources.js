@@ -7,11 +7,20 @@ const useSa1 = window.location.search.includes('mode=sa1')
 const useSa3 = window.location.search.includes('mode=sa3')
 const useTa = window.location.search.includes('mode=ta')
 
-const origins = ['home', 'work', 'education', 'leisure', 'shop', 'other']
+const origins = [
+  'home',
+  'work',
+  'education',
+  'leisure',
+  'shop',
+  'escort',
+  'business',
+  'other',
+]
 const destinations = origins.filter((i) => i !== 'home')
 const modes = ['walk', 'ride', 'car', 'bus', 'ferry', 'train', 'bike']
 let times = []
-for (let i = 5; i < 24; i++) {
+for (let i = 0; i < 24; i++) {
   times.push(`${i.toString().padStart(2, '0')}:00`)
   times.push(`${i.toString().padStart(2, '0')}:30`)
 }
