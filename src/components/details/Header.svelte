@@ -188,7 +188,7 @@
     }
 
   let timeOptions = []
-  for (let i = 5; i < 24; i++) {
+  for (let i = 0; i < 24; i++) {
     timeOptions.push(`${i.toString().padStart(2, '0')}:00`)
     timeOptions.push(`${i.toString().padStart(2, '0')}:30`)
   }
@@ -242,6 +242,8 @@
       'leisure',
       'education',
       'shop',
+      'escort',
+      'business',
       'other',
     ]}
     {@const years = currentSegment.split('|').map((i) => i.split('-')[0])}
@@ -309,13 +311,17 @@
         <p><strong>Time</strong></p>
         <MultiRangeSlider
           min={0}
-          max={timeOptions.length - 1}
+          max={timeOptions.length}
           onChange={(a, b) => {
             if (a === b) return
             triggerAucklandSegment(5, timeOptions.slice(a, b))()
           }}
         />
-        <small>{times[0]} to {timeOptions[timeOptions.indexOf(times.slice(-1)[0]) + 1]}</small>
+        <small
+          >{times[0]} to {timeOptions[
+            timeOptions.indexOf(times.slice(-1)[0]) + 1
+          ] ?? '24:00'}</small
+        >
       </div>
     </nav>
   {:else}
